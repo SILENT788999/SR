@@ -1,0 +1,221 @@
+import { Game, Instance, InstanceStatus, PerformanceMode, RendererType, KeyMapping } from "./types";
+
+export const INITIAL_GAMES: Game[] = [
+  {
+    id: "g1",
+    title: "Cyber-Onslaught: Rogue",
+    publisher: "SR ONLY Games",
+    genre: "FPS",
+    sizeGB: "4.2",
+    rating: 5,
+    playTimeHours: 142.5,
+    coverUrl: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=400",
+    packageName: "com.sronly.cyberonslaught",
+    isFavorite: true,
+    isInstalled: true,
+    status: "idle"
+  },
+  {
+    id: "g2",
+    title: "Vulkan Arena: Eternal",
+    publisher: "Neon-Engine Core",
+    genre: "Action Sci-Fi",
+    sizeGB: "2.8",
+    rating: 4,
+    playTimeHours: 68.2,
+    coverUrl: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&q=80&w=400",
+    packageName: "com.neon.vulkanarena",
+    isFavorite: true,
+    isInstalled: true,
+    status: "playing"
+  },
+  {
+    id: "g3",
+    title: "Speed Demon Grid",
+    publisher: "Aether Dynamics",
+    genre: "Racing Simulation",
+    sizeGB: "3.5",
+    rating: 5,
+    playTimeHours: 110.0,
+    coverUrl: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=400",
+    packageName: "com.aether.speeddemon",
+    isFavorite: false,
+    isInstalled: true,
+    status: "idle"
+  },
+  {
+    id: "g4",
+    title: "Mecha-Mage Tactics",
+    publisher: "Hex Studio",
+    genre: "Strategy Turn-based",
+    sizeGB: "1.9",
+    rating: 4,
+    playTimeHours: 24.3,
+    coverUrl: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&q=80&w=400",
+    packageName: "com.hex.mechamage",
+    isFavorite: false,
+    isInstalled: false,
+    status: "idle"
+  },
+  {
+    id: "g5",
+    title: "Pixel Runner SSR",
+    publisher: "RetroByte Indie",
+    genre: "Arcade / Platform",
+    sizeGB: "0.4",
+    rating: 3,
+    playTimeHours: 4.8,
+    coverUrl: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=400",
+    packageName: "com.retro.pixelrunner",
+    isFavorite: false,
+    isInstalled: false,
+    status: "idle"
+  }
+];
+
+export const INITIAL_INSTANCES: Instance[] = [
+  {
+    id: "inst-1",
+    name: "SR Emulator Main",
+    androidVersion: 27,
+    status: InstanceStatus.RUNNING,
+    ramMB: 8192,
+    diskGB: 16,
+    resolutionWidth: 1920,
+    resolutionHeight: 1080,
+    dpi: 320,
+    rootEnabled: false,
+    createdAt: Date.now() - 15 * 24 * 3600 * 1000,
+    lastUsedAt: Date.now(),
+    uptimeMs: 2 * 3600 * 1000 + 34 * 60 * 1000,
+    adbPort: 5555,
+    renderer: RendererType.VULKAN,
+    performanceMode: PerformanceMode.BALANCED,
+    gameCount: 3,
+    diskUsedGB: 10.5
+  },
+  {
+    id: "inst-2",
+    name: "Linked Instance #2",
+    androidVersion: 27,
+    status: InstanceStatus.RUNNING,
+    ramMB: 4096,
+    diskGB: 16,
+    resolutionWidth: 1280,
+    resolutionHeight: 720,
+    dpi: 240,
+    rootEnabled: false,
+    createdAt: Date.now() - 5 * 24 * 3600 * 1000,
+    lastUsedAt: Date.now() - 3600 * 1000,
+    uptimeMs: 1 * 3600 * 1000 + 12 * 60 * 1000,
+    adbPort: 5557,
+    renderer: RendererType.AUTO,
+    performanceMode: PerformanceMode.ECO,
+    gameCount: 2,
+    diskUsedGB: 5.2
+  },
+  {
+    id: "inst-3",
+    name: "Alt Account Grid",
+    androidVersion: 27,
+    status: InstanceStatus.STOPPED,
+    ramMB: 4096,
+    diskGB: 32,
+    resolutionWidth: 1280,
+    resolutionHeight: 720,
+    dpi: 320,
+    rootEnabled: true,
+    createdAt: Date.now() - 12 * 24 * 3600 * 1000,
+    lastUsedAt: Date.now() - 3 * 24 * 3600 * 1000,
+    uptimeMs: 0,
+    adbPort: 5559,
+    renderer: RendererType.OPENGL,
+    performanceMode: PerformanceMode.BALANCED,
+    gameCount: 1,
+    diskUsedGB: 4.8
+  }
+];
+
+export const DEFAULT_KEY_MAPPING: KeyMapping[] = [
+  {
+    type: "joystick",
+    id: "movement",
+    label: "WASD Movement",
+    keyBind: ["W", "S", "A", "D"],
+    position: { x: 0.18, y: 0.70 },
+    radius: 70,
+    sensitivity: 1.0,
+    deadzone: 0.15,
+    upKey: "W",
+    downKey: "S",
+    leftKey: "A",
+    rightKey: "D",
+    enabled: true
+  },
+  {
+    type: "touch-area",
+    id: "fire",
+    label: "LMB Fire Zone",
+    keyBind: ["LMB"],
+    position: { x: 0.82, y: 0.75 },
+    width: 90,
+    height: 90,
+    tapType: "SINGLE",
+    enabled: true
+  },
+  {
+    type: "touch-area",
+    id: "aim",
+    label: "RMB Scope Zoom",
+    keyBind: ["RMB"],
+    position: { x: 0.76, y: 0.35 },
+    width: 80,
+    height: 80,
+    tapType: "LONG",
+    enabled: true
+  },
+  {
+    type: "touch-point",
+    id: "jump",
+    label: "Space Jump",
+    keyBind: ["Space"],
+    position: { x: 0.45, y: 0.45 },
+    tapType: "SINGLE",
+    pressure: 60,
+    radius: 20,
+    enabled: true
+  },
+  {
+    type: "touch-point",
+    id: "reload",
+    label: "R Reload Trigger",
+    keyBind: ["R"],
+    position: { x: 0.30, y: 0.30 },
+    tapType: "SINGLE",
+    pressure: 50,
+    radius: 16,
+    enabled: true
+  },
+  {
+    type: "touch-point",
+    id: "crouch",
+    label: "Ctrl Crouch",
+    keyBind: ["Ctrl"],
+    position: { x: 0.12, y: 0.48 },
+    tapType: "SINGLE",
+    pressure: 40,
+    radius: 18,
+    enabled: true
+  },
+  {
+    type: "trigger",
+    id: "sprint",
+    label: "Shift Sprint Trigger",
+    keyBind: ["Shift"],
+    position: { x: 0.22, y: 0.12 },
+    mouseButton: null,
+    holdToRepeat: false,
+    repeatIntervalMs: 0,
+    enabled: true
+  }
+];

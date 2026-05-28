@@ -1,0 +1,6 @@
+{
+  "name": "SR Emulator",
+  "description": "High-performance gaming Android emulator dashboard with futuristic neon-red visual theme, performance tuning, interactive keymapping, and multi-instance management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
